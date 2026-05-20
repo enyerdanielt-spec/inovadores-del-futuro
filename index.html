@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contraseñas y Autentificaciones</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<
+
+
+
+
+<div class="game-container">
+    <h1> ⚔️ Más dificil que tu ex⚔️ </h1>
+    <p>Crea la contraseña más fuerte de 2026</p>
+    
+    <input type="password" id="passInput" placeholder="Escribe tu contraseña..." autocomplete="off">
+    
+    <div class="meter-container">
+        <div id="meter-fill"></div>
+    </div>
+
+    <div class="score-board">
+        Puntaje: <span id="scoreText">0</span>%
+    </div>
+
+    <div class="requirements" id="reqs">
+        <p id="len">❌ Mínimo 12 caracteres</p>
+        <p id="num">❌ Al menos un número</p>
+        <p id="spec">❌ Carácter especial (·$%&/()==?Ñ)</p>
+        
+    </div>
+</div>
+
+
+
+<script>
+    const input = document.getElementById('passInput');
+    const fill = document.getElementById('meter-fill');
+    const scoreText = document.getElementById('scoreText');
+
+    input.addEventListener('input', () => {
+        let val = input.value;
+        let score = 0;
+
+        // Reglas de validación
+        const rules = {
+            len: val.length >= 12,
+            num: /[0-9]/.test(val),
+            spec: /[^A-Za-z0-9\s]/.test(val),
+            emoji: /[\uD800-\uDBFF][\uDC00-\uDFFF]/.test(val)
+        };
+
+        // Actualizar visualmente la lista
+        if(rules.len) { score += 33; document.getElementById('len').classList.add('valid'); } 
+        else { document.getElementById('len').classList.remove('valid'); }
+        
+        if(rules.num) { score += 33; document.getElementById('num').classList.add('valid'); }
+        else { document.getElementById('num').classList.remove('valid'); }
+
+        if(rules.spec) { score += 33; document.getElementById('spec').classList.add('valid'); }
+        else { document.getElementById('spec').classList.remove('valid'); }
+
+        if(rules.emoji) { score += 33; document.getElementById('emoji').classList.add('valid'); }
+       
+        // Puntos extra por longitud masiva
+        if(val.length > 33) score += 10;
+
+        // Actualizar barra y texto
+        const finalScore = Math.min(score, 100);
+        fill.style.width = finalScore + "%";
+        scoreText.innerText = finalScore;
+
+        // Cambiar color según fuerza
+        if(finalScore < 50) fill.style.background = "#ff4b2b";
+        else if(finalScore < 80) fill.style.background = "#f9d423";
+        else fill.style.background = "#00f2fe";
+    });
+
+</script>
+
+</body>
+</html>
